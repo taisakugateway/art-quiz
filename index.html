@@ -190,7 +190,7 @@ $("dlgX").onclick=()=>$("dlg").close();$("dlg").onclick=e=>{if(e.target===$("dlg
 document.addEventListener("keydown",e=>{if(S.view==="play"&&!$("dlg").open&&/^[1-4]$/.test(e.key)&&S.qs[S.i].a===null)answer(S.qs[S.i].o[e.key-1])});
 $("hang").innerHTML=["437133","437881","45434","starry","venus","436819","435809","438817"].filter(i=>byId[i]).map(i=>`<img class="frame" src="img/${i}.jpg" alt="">`).join("");
 $("lead").textContent=`${new Set(W.map(w=>w.artist)).size}人の画家、${W.length}点の名画から出題。答えるたびに作品の解説が読めます。`;
-$("credit").innerHTML=`画像はすべてパブリックドメインの作品です。メトロポリタン美術館のオープンアクセス(CC0)${W.every(isMet)?"":"とウィキメディア・コモンズ"}から使用しています。各作品の出典は図鑑から開けます。芸術運動の分類には諸説あります。`;
+$("credit").innerHTML=`作者の没後70年以上が過ぎた作品を収録しています。画像はメトロポリタン美術館の公開データ${W.every(isMet)?"":"とウィキメディア・コモンズ"}から使用しています。各作品の出典は図鑑から開けます。芸術運動の分類には諸説あります。`;
 const hot=window.claude?.hot;
 const boot=d=>{const s=d?.S;if(s&&(s.qs?s.qs.every(q=>byId[q.id]&&q.o.every(i=>byId[i])):true))S=s;draw()};
 hot?.snapshot(()=>({S}));hot?.ready?hot.ready(boot):boot(hot?.data);
